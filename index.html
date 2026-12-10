@@ -5,134 +5,7 @@
 <meta name="theme-color" content="#b5582b">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Породица Несторовић - Придворица, Лепосавић</title>
-<style>
-:root{--g:#b5582b;--g2:#ffe9c7;--line:#e0a860;--bg:#fff8ec;--tx:#4a3426}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;-webkit-text-size-adjust:100%}
-nav{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,#b5582b,#d9822b);box-shadow:0 2px 10px #0003;display:flex;justify-content:center;gap:6px;padding:8px;padding-top:calc(8px + env(safe-area-inset-top))}
-nav a{color:#fff;text-decoration:none;padding:9px 12px;font-size:14px;font-weight:600;border-radius:22px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:Georgia,"Times New Roman",serif;transition:background .2s,color .2s}
-nav a{flex-direction:column;gap:2px;padding:6px 10px;font-size:13px;line-height:1.2}
-nav a span{font-size:20px;line-height:1}
-nav a.on{background:#fff;color:var(--g);box-shadow:0 1px 4px #0003}
-nav a:active{background:#ffffff40}
-@media(min-width:480px){nav a{flex-direction:row;gap:6px;padding:9px 16px;font-size:16px;line-height:inherit}nav a span{font-size:inherit}}
-header{background:linear-gradient(160deg,#c8622c,#f0a93a);color:#fff;text-align:center;padding:48px 20px;border-bottom:4px solid #e0a860}
-header h1{margin:0 0 6px;font-size:clamp(26px,8vw,42px)}
-header p{margin:0;opacity:.9}
-header .top{font-size:14px;letter-spacing:.04em;margin-bottom:10px;opacity:.95}
-section{padding:28px 16px;max-width:900px;margin:auto}
-h1,h2,h3{font-family:Georgia,"Times New Roman",serif}
-h2{color:var(--g);text-align:center;margin:0 0 10px;font-size:clamp(22px,6vw,30px)}
-h3{color:var(--g);margin:18px 0 6px}
-.card{background:#fffdf6;border:1px solid #f3dcb0;border-radius:14px;padding:16px;box-shadow:0 1px 6px #0001}
-.card a{color:var(--g);font-weight:600;word-break:break-all}
-.bar{max-width:900px;margin:0 auto 10px;padding:0 16px;display:flex;flex-wrap:wrap;gap:8px}
-.bar button{background:var(--g);color:#fff;border:0;border-radius:18px;padding:6px 13px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer}
-.bar button:active{background:#954421}
-.bar #bi,.bar #bc{background:#fff;color:var(--g);border:2px solid var(--g)}
-.bar #bi:active,.bar #bc:active{background:var(--g2)}
-h2::after{content:"";display:block;width:64px;height:3px;background:#e0a860;margin:8px auto 0;border-radius:2px}
-.note{font-size:14px;font-style:italic;color:#8a5a3c;border-left:3px solid #e0a860;padding-left:10px;margin:10px 0}
-.hint{text-align:center;font-size:14px;color:#6b7280;margin:0 0 10px}
-
-/* Stablo */
-#stablo{max-width:none;padding:28px 0}
-#stablo h2,#stablo .hint{padding:0 16px;max-width:900px;margin-left:auto;margin-right:auto}
-#wrap{position:relative;background:#fff;border-top:1px solid #d1d5db;border-bottom:1px solid #d1d5db}
-#vp{height:72vh;overflow:hidden;touch-action:pan-y;cursor:grab;position:relative}
-#vp.drag{cursor:grabbing}
-#wrap.full{position:fixed;inset:0;z-index:50;border:0}
-#wrap.full #vp{height:100%;touch-action:none}
-#cv{transform-origin:0 0;position:absolute;left:0;top:0;padding:40px 12px 12px 40px;will-change:transform}
-.ctl{position:absolute;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;z-index:5}
-.ctl button{width:46px;height:46px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:22px;box-shadow:0 2px 8px #0004;cursor:pointer}
-.ctl button:active{background:#954421}
-#cv .n{white-space:nowrap;background:var(--g2);color:#5a2d12;border:2px solid var(--g);border-radius:9px;padding:4px 9px;font-size:14px;font-weight:600;line-height:1.3}
-#cv .n.root{background:var(--g);color:#fff;font-size:16px}
-#cv .n{display:grid;grid-template-columns:auto;column-gap:6px;align-items:center;justify-items:center;grid-template-areas:"t" "lv"}
-#cv .n{position:relative}
-#cv .i{position:absolute;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--g);background:#fff;color:var(--g);font:700 18px Georgia,serif;line-height:1;padding:0;cursor:pointer;z-index:2;box-shadow:0 1px 3px #0003}
-#cv.v .i{top:-34px;left:50%;transform:translateX(-50%)}
-#cv.h .i{left:-34px;top:50%;transform:translateY(-50%)}
-#cv .i::before{content:"";position:absolute;inset:-8px}
-#dt{position:fixed;inset:0;z-index:70;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
-#dt[hidden]{display:none}
-.dc{display:flex;flex-direction:column;background:#fffdf6;border-radius:14px;width:100%;max-width:420px;max-height:85vh;overflow:hidden}
-.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;padding:12px 12px 10px 18px;border-bottom:1px solid #f0dcb8;background:#fffdf6}
-#db{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 18px 18px}
-.dc h3{margin:0;color:var(--g);font-family:Georgia,"Times New Roman",serif;font-size:22px}
-#dx{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:var(--g);color:#fff;font-size:18px;cursor:pointer}
-.ph{width:84px;height:84px;border-radius:50%;background:var(--g2);border:2px solid var(--g);color:var(--g);display:flex;align-items:center;justify-content:center;font:700 34px Georgia,serif;margin:0 auto 12px;overflow:hidden}
-.ph img{width:100%;height:100%;object-fit:cover}
-.dr a{color:var(--g);font-weight:600;margin-right:14px}
-.dr a.sm{display:inline-block;color:#fff;text-decoration:none;border-radius:16px;padding:5px 14px;font-size:14px;margin:0 8px 4px 0}
-.dr div span{display:inline;font-size:inherit;letter-spacing:0;text-transform:none;color:inherit}
-.dr a.fb{background:#1877f2}
-.dr a.ig{background:#c13584}
-.dr{padding:8px 0;border-top:1px solid #f0dcb8}
-.dr span{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8a5a3c}
-.dr div{font-size:16px}
-.dm{color:#8a5a3c;font-style:italic;font-size:14px;margin:12px 0 0}
-#cv .n.x{grid-template-columns:auto auto;grid-template-areas:"t b" "lv lv"}
-#cv .t{grid-area:t;justify-self:start}
-#cv .b{grid-area:b}
-#cv .lv{grid-area:lv;font-size:10px;font-weight:400;line-height:1.1;opacity:.65;margin-top:1px}
-#cv .n.root .lv{color:#ffe9c7;opacity:.85}
-#cv .n.x{cursor:pointer}
-#cv .b{display:inline-block;margin-left:7px;min-width:20px;text-align:center;background:var(--g);color:#fff;border-radius:9px;font-size:12px;padding:0 5px}
-#cv .n.root .b{background:#fff;color:var(--g)}
-#cv li.c>ul{display:none}
-#cv .n.unk{opacity:.6;font-style:italic;border-style:dashed}
-#cv ul{list-style:none;margin:0;padding:0;position:relative}
-#cv li{position:relative}
-#cv li::before,#cv li::after,#cv ul::before{content:"";position:absolute}
-/* Хоризонтално (генерације слева удесно) */
-#cv.h ul{margin-left:40px}
-#cv.h>ul{margin:0}
-#cv.h ul::before{left:-40px;top:50%;width:40px;border-top:2px solid var(--line)}
-#cv.h>ul::before{display:none}
-#cv.h li{display:flex;align-items:center;padding:2px 0 2px 40px}
-#cv.h>ul>li{padding-left:0}
-#cv.h li::before{display:none}
-#cv.h li::after{left:0;top:0;bottom:0;border-left:2px solid var(--line)}
-#cv.h li:first-child::after{top:50%}#cv.h li:last-child::after{bottom:50%}
-#cv.h li:only-child::after,#cv.h>ul>li::after{display:none}
-#cv.h li li::before{display:block;left:0;top:50%;width:40px;border-top:2px solid var(--line)}
-/* Вертикално (генерације одозго надоле, деца у реду) */
-#cv.v ul{display:flex;justify-content:center;padding-top:40px}
-#cv.v>ul{padding-top:0}
-#cv.v ul::before{left:50%;top:0;height:40px;border-left:2px solid var(--line)}
-#cv.v>ul::before{display:none}
-#cv.v li{display:flex;flex-direction:column;align-items:center;padding:40px 3px 0}
-#cv.v>ul>li{padding-top:0}
-#cv.v li::before,#cv.v li::after{top:0;height:40px;width:50%;right:50%;border-top:2px solid var(--line)}
-#cv.v li::after{right:auto;left:50%;border-left:2px solid var(--line)}
-#cv.v li:last-child::before{border-right:2px solid var(--line);border-radius:0 6px 0 0}
-#cv.v li:first-child::after{border-radius:6px 0 0 0}
-#cv.v li:first-child::before,#cv.v li:last-child::after{border:0}
-#cv.v li:only-child::before{display:none}
-#cv.v li:only-child::after{border-top:0;border-radius:0}
-#cv.v>ul>li::before,#cv.v>ul>li::after{display:none}
-
-/* Галерија */
-.gal{display:grid;grid-template-columns:1fr;gap:16px}
-.gal figure{margin:0;border:1px solid #f3dcb0;background:#fffdf6;border-radius:14px;overflow:hidden;box-shadow:0 1px 6px #0001}
-.gal img{width:100%;height:auto;display:block}
-.gal figcaption{padding:10px 14px;font-size:14px;color:#6b4a35;font-style:italic;text-align:center;font-family:Georgia,serif}
-@media(min-width:600px){.gal{grid-template-columns:1fr 1fr}}
-.sub{text-align:center;margin:28px 0 12px;font-family:Georgia,"Times New Roman",serif}
-.gal.one{max-width:640px;margin:0 auto}
-.gal.m{display:block;column-count:1;column-gap:16px}
-.gal.m figure{break-inside:avoid;margin:0 0 16px}
-@media(min-width:600px){.gal.m{column-count:2}}
-.gal img{cursor:zoom-in}
-#lb{position:fixed;inset:0;z-index:60;background:#000d;display:flex;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
-#lb[hidden]{display:none}
-#lx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;color:var(--g);font-size:22px;font-weight:700;box-shadow:0 2px 8px #0006;cursor:pointer}
-#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
-footer{text-align:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));background:var(--g);color:#ffe9c7;font-size:14px}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <nav><a href="#pocetna" class="on"><span>🏠</span>Почетна</a><a href="#stablo"><span>🌳</span>Породично стабло</a><a href="#galerija"><span>🖼️</span>Галерија</a></nav>
@@ -156,7 +29,7 @@ footer{text-align:center;padding:24px 16px calc(24px + env(safe-area-inset-botto
 
 <section id="stablo">
   <h2>Породично стабло</h2>
-  <p class="hint">Додирните име да видите потомке. Дугмад + и − увећавају и умањују стабло, ⤢ приказује цело стабло, а ⌂ враћа на почетак (корен). За слободно померање додирните ⛶. Дугме ⇄ мења хоризонтални и вертикални приказ стабла. Испод имена пише колено (Нестор Шиљић је 1. колено). Дугме „и“ на врху кућице отвара детаље о члану породице.</p>
+  <p class="hint">Додирните име да видите потомке. Стабло можете да зумирате са два прста, а дугмад + и − га увећавају и умањују, ⤢ приказује цело стабло, а ⌂ враћа на почетак (корен). За слободно померање додирните ⛶. Дугме ⇄ мења хоризонтални и вертикални приказ стабла. Испод имена пише колено (Нестор Шиљић је 1. колено). Дугме „и“ на врху кућице отвара детаље о члану породице.</p>
   <div class="bar"><button id="bx">Прошири цело стабло</button><button id="bc">Скупи стабло</button></div>
   <div id="wrap">
     <div id="vp"><div id="cv" class="v"></div></div>
@@ -277,7 +150,8 @@ vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);tap=P.si
 vp.addEventListener('pointermove',e=>{
   if(!P.has(e.pointerId))return;
   const o=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
-  if(P.size===1){x+=e.clientX-o[0];y+=e.clientY-o[1];apply();}
+  if(P.size===1){const y0=y,dy=e.clientY-o[1];x+=e.clientX-o[0];y+=dy;apply();
+    if(e.pointerType==='touch'&&!wrap.classList.contains('full')){const ly=dy-(y-y0);if(ly)window.scrollBy(0,-ly);}}
   else if(P.size===2){
     const [a,b]=[...P.values()],dist=Math.hypot(a[0]-b[0],a[1]-b[1]);
     const r=vp.getBoundingClientRect();
@@ -307,6 +181,8 @@ window.addEventListener('load',start);
 const lb=document.getElementById('lb');
 document.querySelectorAll('.gal img').forEach(i=>i.onclick=()=>{lb.querySelector("img").src=i.src;lb.hidden=false;});
 lb.onclick=()=>lb.hidden=true;
+const syncLock=()=>document.documentElement.classList.toggle('lock',!dt.hidden||!lb.hidden);
+[dt,lb].forEach(e=>new MutationObserver(syncLock).observe(e,{attributes:true,attributeFilter:['hidden']}));
 dt.onclick=e=>{if(e.target===dt||e.target.id==='dx')dt.hidden=true;};
 addEventListener("keydown",e=>{if(e.key==="Escape"){lb.hidden=true;dt.hidden=true;}});
 const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
