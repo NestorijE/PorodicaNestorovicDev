@@ -16,7 +16,7 @@
   <p>Село Придворица, Општина Лепосавић</p>
 </header>
 
-<section>
+<section id="uvod">
   <div class="card">
     <h3 style="margin-top:0">О породици</h3>
     <p>Породица Несторовић населила је у 19. веку село Придворица у општини Лепосавић, на северу Косова и Метохије. Кроз генерације смо чували традицију, крсну славу и породичне вредности наших предака.</p>
@@ -59,12 +59,12 @@
   <div class="gal one">
     <figure><img loading="lazy" src="slike/panorama-socanica.jpg" alt="Панорама Сочаница 2008."><figcaption>Панорама Сочаница 2008.</figcaption></figure>
   </div>
-  <div id="dt" hidden><div class="dc"><div class="dh"><h3 id="dn"></h3><button id="dx" aria-label="Затвори">✕</button></div><div id="db"></div></div></div>
-  <div id="lb" hidden><button id="lx" aria-label="Затвори">✕</button><img alt=""></div>
 </section>
 
 <footer>© 2026 Породица Несторовић • Село Придворица, Општина Лепосавић</footer>
 
+<div id="dt" hidden><div class="dc"><div class="dh"><h3 id="dn"></h3><button id="dx" aria-label="Затвори">✕</button></div><div id="db"></div></div></div>
+<div id="lb" hidden><button id="lx" aria-label="Затвори">✕</button><img alt=""></div>
 <script>
 // [Име, деца...] — дете без потомака је обичан текст
 const T=['Нестор Шиљић',
@@ -185,11 +185,19 @@ const syncLock=()=>document.documentElement.classList.toggle('lock',!dt.hidden||
 [dt,lb].forEach(e=>new MutationObserver(syncLock).observe(e,{attributes:true,attributeFilter:['hidden']}));
 dt.onclick=e=>{if(e.target===dt||e.target.id==='dx')dt.hidden=true;};
 addEventListener("keydown",e=>{if(e.key==="Escape"){lb.hidden=true;dt.hidden=true;}});
-const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-function mark(){let i=0;secs.forEach((e,k)=>{if(e.getBoundingClientRect().top<=110)i=k;});
-  if(innerHeight+scrollY>=document.body.scrollHeight-4)i=secs.length-1;
+const links=[...document.querySelectorAll('nav a')];
+function mark(){let i=0;
+  if(document.body.classList.contains('vg'))i=2;
+  else if(document.getElementById('stablo').getBoundingClientRect().top<=110)i=1;
   links.forEach((a,k)=>a.classList.toggle('on',k===i));}
-addEventListener('scroll',mark,{passive:true});mark();
+function route(){const h=location.hash.slice(1),g=h==='galerija';
+  document.body.classList.toggle('vg',g);
+  const t=h&&document.getElementById(h);
+  if(g||!t)window.scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:'instant'});
+  mark();}
+const navEl=document.querySelector('nav'),setNh=()=>document.documentElement.style.setProperty('--nh',navEl.offsetHeight+'px');
+setNh();addEventListener('resize',setNh);addEventListener('load',setNh);
+addEventListener('scroll',mark,{passive:true});addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
