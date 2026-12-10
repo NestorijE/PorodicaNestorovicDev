@@ -29,7 +29,7 @@
 
 <section id="stablo">
   <h2>Породично стабло</h2>
-  <p class="hint">Додирните име да видите потомке. Стабло можете да зумирате са два прста, а дугмад + и − га увећавају и умањују, ⤢ приказује цело стабло, а ⌂ враћа на почетак (корен). За слободно померање додирните ⛶. Дугме ⇄ мења хоризонтални и вертикални приказ стабла. Испод имена пише колено (Нестор Шиљић је 1. колено). Дугме „и“ на врху кућице отвара детаље о члану породице.</p>
+  <p class="hint">Додирните име да видите потомке. Зумирајте са два прста или дугмадима + и −. Дугме ⤢ приказује све одједном, ⌂ враћа на почетак (корен), ⛶ отвара преко целог екрана, а ⇄ мења хоризонтални и вертикални приказ. Испод имена пише колено (Нестор Шиљић је 1. колено), а дугме „и“ на кућици отвара детаље о члану породице.</p>
   <div class="bar"><button id="bx">Прошири цело стабло</button><button id="bc">Скупи стабло</button></div>
   <div id="wrap">
     <div id="vp"><div id="cv" class="v"></div></div>
@@ -177,7 +177,6 @@ document.getElementById('bx').onclick=()=>setAll(true);
 document.getElementById('bc').onclick=()=>setAll(false);
 document.getElementById('bo').onclick=()=>{cv.classList.toggle('v');cv.classList.toggle('h');start();};
 document.getElementById('bf').onclick=()=>{wrap.classList.toggle('full');document.body.style.overflow=wrap.classList.contains('full')?'hidden':'';setTimeout(fit,50);};
-window.addEventListener('load',start);
 const lb=document.getElementById('lb');
 document.querySelectorAll('.gal img').forEach(i=>i.onclick=()=>{lb.querySelector("img").src=i.src;lb.hidden=false;});
 lb.onclick=()=>lb.hidden=true;
@@ -186,18 +185,17 @@ const syncLock=()=>document.documentElement.classList.toggle('lock',!dt.hidden||
 dt.onclick=e=>{if(e.target===dt||e.target.id==='dx')dt.hidden=true;};
 addEventListener("keydown",e=>{if(e.key==="Escape"){lb.hidden=true;dt.hidden=true;}});
 const links=[...document.querySelectorAll('nav a')];
-function mark(){let i=0;
-  if(document.body.classList.contains('vg'))i=2;
-  else if(document.getElementById('stablo').getBoundingClientRect().top<=110)i=1;
+let started=false;
+function mark(){const v=document.body.dataset.v,i=v==='gal'?2:v==='stablo'?1:0;
   links.forEach((a,k)=>a.classList.toggle('on',k===i));}
-function route(){const h=location.hash.slice(1),g=h==='galerija';
-  document.body.classList.toggle('vg',g);
-  const t=h&&document.getElementById(h);
-  if(g||!t)window.scrollTo({top:0,behavior:'instant'});else t.scrollIntoView({behavior:'instant'});
+function route(){const h=location.hash.slice(1),v=h==='galerija'?'gal':h==='stablo'?'stablo':'home';
+  document.body.dataset.v=v;
+  window.scrollTo({top:0,behavior:'instant'});
+  if(v==='stablo'){if(!started){started=true;start();}else apply();}
   mark();}
 const navEl=document.querySelector('nav'),setNh=()=>document.documentElement.style.setProperty('--nh',navEl.offsetHeight+'px');
 setNh();addEventListener('resize',setNh);addEventListener('load',setNh);
-addEventListener('scroll',mark,{passive:true});addEventListener('hashchange',route);route();
+addEventListener('hashchange',route);route();
 </script>
 </body>
 </html>
