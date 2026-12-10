@@ -48,8 +48,9 @@ h2::after{content:"";display:block;width:64px;height:3px;background:#e0a860;marg
 #cv.v .i{top:-46px;left:50%;transform:translateX(-50%)}
 #cv.h .i{left:-46px;top:50%;transform:translateY(-50%)}
 #cv .i::before{content:"";position:absolute;inset:-8px}
-body.vg header,body.vg #uvod,body.vg #stablo{display:none}
-body:not(.vg) #galerija{display:none}
+#stablo,#galerija{display:none}
+body[data-v="stablo"] #stablo,body[data-v="gal"] #galerija{display:block}
+body[data-v="stablo"] header,body[data-v="stablo"] #uvod,body[data-v="gal"] header,body[data-v="gal"] #uvod{display:none}
 html.lock,html.lock body{overflow:hidden}
 #dt{position:fixed;inset:0;z-index:70;background:#000a;display:flex;align-items:center;justify-content:center;padding:16px}
 #dt[hidden]{display:none}
